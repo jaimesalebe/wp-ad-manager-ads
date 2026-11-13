@@ -1,0 +1,6 @@
+{
+	"core": null,
+	"plugins": [ ".", "../app-global-config" ],
+	"port": 8890,
+	"testsEnvironment": false
+}

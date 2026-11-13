@@ -1,0 +1,14 @@
+{
+	"name": "ad-manager-ads",
+	"version": "1.0.0",
+	"private": true,
+	"scripts": {
+		"start": "wp-env start",
+		"stop": "wp-env stop",
+		"destroy": "wp-env destroy",
+		"zip": "cd .. && zip -qr ad-manager-ads/ad-manager-ads.zip ad-manager-ads/ad-manager-ads.php ad-manager-ads/uninstall.php ad-manager-ads/includes ad-manager-ads/assets"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^12.1.0"
+	}
+}
