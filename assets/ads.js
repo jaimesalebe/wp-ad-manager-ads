@@ -1,19 +1,23 @@
 ( () => {
 	const config = window.adManagerConfig || {};
-	const googletag = ( window.googletag = window.googletag || { cmd: [] } );
+	// Other scripts, such as Google's own tag library, can create googletag
+	// without its command queue, so create each part separately.
+	const googletag = ( window.googletag = window.googletag || {} );
+	googletag.cmd = googletag.cmd || [];
 	const slots = new Map();
 
 	googletag.cmd.push( () => {
 		// One request for every slot. display() only registers a slot: it is
-		// fetched with refresh(), when it gets close to the screen.
+		// fetched with refresh(), when it gets close to the screen. Another
+		// script may have enabled the service first, and then GPT ignores these.
 		googletag.setConfig( { singleRequest: true, disableInitialLoad: true } );
-
-		const pubads = googletag.pubads();
-		pubads.setCentering( true );
+		googletag.setConfig( { centering: true } );
 
 		if ( config.targeting ) {
-			pubads.setTargeting( config.targeting.key, config.targeting.value );
+			googletag.setConfig( { targeting: { [ config.targeting.key ]: config.targeting.value } } );
 		}
+
+		const pubads = googletag.pubads();
 
 		googletag.setAdIframeTitle( 'Publicidad' );
 

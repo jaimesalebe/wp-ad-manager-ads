@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Ad Manager
  * Description:       Administra los anuncios de Google Ad Manager para la web (shortcode) y para la app (endpoint de App Config).
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.3
  * Requires PHP:      8.0
  * Author:            Jaime Salebe
@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const AD_MANAGER_VERSION       = '1.0.0';
+const AD_MANAGER_VERSION       = '1.0.1';
 const AD_MANAGER_POST_TYPE     = 'ad_manager_ad';
 const AD_MANAGER_SETTINGS      = 'ad_manager_settings';
 const AD_MANAGER_SETTINGS_PAGE = 'ad-manager-settings';
