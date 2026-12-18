@@ -1,35 +1,35 @@
 # Ad Manager
 
-Plugin de WordPress para administrar los anuncios de Google Ad Manager de la web y de la app. Requiere WordPress 6.3 y PHP 8.0 o superior, y no tiene dependencias externas.
+WordPress plugin to manage Google Ad Manager ads for the website and the app. Requires WordPress 6.3 and PHP 8.0 or later, with no external dependencies.
 
-## Instalación
+## Installation
 
 ```sh
-npm run zip   # genera ad-manager-ads.zip
+npm run zip   # builds ad-manager-ads.zip
 ```
 
-Sube el zip en **Plugins → Añadir nuevo → Subir plugin** y actívalo.
+Upload the zip under **Plugins → Add New → Upload Plugin** and activate it.
 
-Si tenías anuncios en App Config 2.0, se copian aquí automáticamente la primera vez que entras en wp-admin, marcados como **App**. Actualiza App Config a la 2.1 después de comprobar que aparecen.
+If you had ads in App Config 2.0, they are copied here automatically the first time you open wp-admin, marked as **App**. Update App Config to 2.1 after checking that they appear.
 
-## Uso
+## Usage
 
-En el menú **Ad Manager**:
+In the **Ad Manager** menu:
 
-- **Anuncios:** crea un anuncio con su adId, su slot, dónde se usa (web, app o ambas) y sus tamaños. Solo los publicados se muestran; los borradores no.
-- **Configuración:** código de red, clave de segmentación por sección, carga diferida y modo depuración.
+- **Ads (Anuncios):** create an ad with its adId, its slot, where it is used (web, app or both) and its sizes. Only published ads are shown; drafts are not.
+- **Settings (Configuración):** network code, section targeting key, lazy loading and debug mode.
 
-### Tamaños
+### Sizes
 
-Cada fila aplica desde un ancho de pantalla hacia arriba. Usa `0` para móviles y separa varios tamaños con comas:
+Each row applies from a screen width upwards. Use `0` for mobile and separate multiple sizes with commas:
 
-| Desde (px) | Tamaños |
+| From (px) | Sizes |
 |---|---|
 | 0 | 320x50, 300x250 |
 | 768 | 728x90 |
 | 1024 | 970x90, 728x90, fluid |
 
-Deja los tamaños vacíos para no mostrar el anuncio en ese ancho.
+Leave the sizes empty to hide the ad at that width.
 
 ## Web
 
@@ -38,13 +38,13 @@ Deja los tamaños vacíos para no mostrar el anuncio en ese ancho.
 [ad_manager id="web_home_top" seccion="deportes"]
 ```
 
-Funciona en entradas, páginas y en el widget de shortcode de Elementor. Google Publisher Tag solo se carga en las páginas que tienen algún anuncio. Si el anuncio no existe, no está publicado o es solo para la app, el shortcode no muestra nada; quien puede editar entradas ve el motivo en un comentario HTML.
+Works in posts, pages and Elementor's shortcode widget. Google Publisher Tag only loads on pages that contain an ad. If the ad doesn't exist, isn't published or is app-only, the shortcode renders nothing; users who can edit posts see the reason in an HTML comment.
 
-La sección se envía con la clave configurada (`seccion` por defecto): `home` en la portada, la categoría en una entrada o un archivo de categoría, y el slug en una página. El atributo `seccion` la reemplaza. Crea la misma clave en Ad Manager para poder segmentar con ella.
+The section is sent with the configured key (`seccion` by default): `home` on the front page, the category on a post or category archive, and the slug on a page. The `seccion` attribute overrides it. Create the same key in Ad Manager to target by it.
 
 ## App
 
-Los anuncios publicados y marcados como **App** o **Web y app** salen en el endpoint de App Config:
+Published ads marked as **App** or **Web and app** are returned by the App Config endpoint:
 
 ```text
 GET /wp-json/app-config/v1/settings
@@ -69,11 +69,11 @@ GET /wp-json/app-config/v1/settings
 }
 ```
 
-App Config guarda la respuesta 5 minutos y la renueva al guardar un anuncio o la configuración.
+App Config caches the response for 5 minutes and refreshes it when an ad or the settings are saved.
 
-## Desarrollo
+## Development
 
-Requiere Docker en ejecución. El entorno carga también `../app-global-config`.
+Requires Docker running. The environment also loads `../app-global-config`.
 
 ```sh
 npm install
